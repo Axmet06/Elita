@@ -1,0 +1,17 @@
+{
+  // This configuration is needed for Single Page Applications (SPAs) deployed on Vercel
+  // to fix 404 errors when accessing routes directly (like /admin or /profile).
+  // 
+  // The issue occurs because SPAs handle routing on the client-side using JavaScript,
+  // but when a user visits a URL directly or refreshes the page, the server tries to
+  // find a file at that path and returns 404 since it doesn't exist.
+  //
+  // This rewrite rule tells Vercel to serve index.html for all routes, allowing
+  // the React Router to handle the routing on the client-side.
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,8 +1,30 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const Contacts = () => {
   const { t, i18n } = useTranslation();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+
+  const handleInputChange = (e) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [id]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Here you would typically send the form data to your backend
+    console.log('Form submitted:', formData);
+    alert(i18n.language === 'ru' ? 'Спасибо за ваше сообщение!' : 'Билдирүүңүз үчүн рахмат!');
+    // Reset form
+    setFormData({ name: '', email: '', message: '' });
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10 fade-in-up">
@@ -118,46 +140,76 @@ const Contacts = () => {
             {i18n.language === 'ru' ? "Обратная связь" : "Кайтарым байланыш"}
           </h2>
 
-          <form className="space-y-4 max-w-sm mx-auto">
-            <div>
-              <label className="form-label text-xs mb-1" htmlFor="name">
-                {t('name')}
-              </label>
-              <input
-                type="text"
-                id="name"
-                className="form-input py-2 px-3 text-sm w-full"
-                placeholder={i18n.language === 'ru' ? "Ваше имя" : "Сиздин атыңыз"}
-              />
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="flex items-start p-4 rounded-2xl bg-[#F8FCFF] hover:bg-[#E0F2FE] transition-all duration-300">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#0EA5E9] rounded-full flex items-center justify-center mr-4">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              <div className="flex-1">
+                <label className="form-label text-xs mb-1 block text-[#0F172A] font-bold" htmlFor="name">
+                  {t('name')}
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  className="form-input py-2 px-3 text-sm w-full rounded-lg border border-gray-300 focus:border-[#0EA5E9] focus:ring-1 focus:ring-[#0EA5E9]"
+                  placeholder={i18n.language === 'ru' ? "Ваше имя" : "Сиздин атыңыз"}
+                  required
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="form-label text-xs mb-1" htmlFor="email">
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                className="form-input py-2 px-3 text-sm w-full"
-                placeholder="your@email.com"
-              />
+            <div className="flex items-start p-4 rounded-2xl bg-[#F8FCFF] hover:bg-[#E0F2FE] transition-all duration-300">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#0EA5E9] rounded-full flex items-center justify-center mr-4">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div className="flex-1">
+                <label className="form-label text-xs mb-1 block text-[#0F172A] font-bold" htmlFor="email">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  className="form-input py-2 px-3 text-sm w-full rounded-lg border border-gray-300 focus:border-[#0EA5E9] focus:ring-1 focus:ring-[#0EA5E9]"
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="form-label text-xs mb-1" htmlFor="message">
-                {i18n.language === 'ru' ? "Сообщение" : "Билдирүү"}
-              </label>
-              <textarea
-                id="message"
-                rows="3"
-                className="form-input py-2 px-3 text-sm w-full"
-                placeholder={i18n.language === 'ru' ? "Ваше сообщение..." : "Сиздин билдирүүңүз..."}
-              ></textarea>
+            <div className="flex items-start p-4 rounded-2xl bg-[#F8FCFF] hover:bg-[#E0F2FE] transition-all duration-300">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#0EA5E9] rounded-full flex items-center justify-center mr-4">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+              </div>
+              <div className="flex-1">
+                <label className="form-label text-xs mb-1 block text-[#0F172A] font-bold" htmlFor="message">
+                  {i18n.language === 'ru' ? "Сообщение" : "Билдирүү"}
+                </label>
+                <textarea
+                  id="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows="4"
+                  className="form-input py-2 px-3 text-sm w-full rounded-lg border border-gray-300 focus:border-[#0EA5E9] focus:ring-1 focus:ring-[#0EA5E9]"
+                  placeholder={i18n.language === 'ru' ? "Ваше сообщение..." : "Сиздин билдирүүңүз..."}
+                  required
+                ></textarea>
+              </div>
             </div>
 
             <button
               type="submit"
-              className="btn-primary w-full py-2 text-sm"
+              className="w-full py-3 bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-bold rounded-2xl transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg"
             >
               {i18n.language === 'ru' ? "Отправить" : "Жөнөтүү"}
             </button>
