@@ -111,5 +111,8 @@
   "noReviewsYet": "Пока нет отзывов. Будьте первым!",
   "searchPlaceholder": "Поиск...",
   "searchResults": "Результаты поиска",
-  "noSearchResults": "По вашему запросу ничего не найдено"
+  "noSearchResults": "По вашему запросу ничего не найдено",
+  "adminLogin": "Вход в админ-панель",
+  "username": "Логин",
+  "invalidCredentials": "Неверный логин или пароль"
 }

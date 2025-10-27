@@ -8,12 +8,12 @@ import Footer from './components/Footer';
 import LocalAssistant from './components/LocalAssistant';
 import News from './pages/News';
 import NewsDetails from './pages/NewsDetails';
-import AdminNews from './pages/AdminNews';
 import Home from './pages/Home';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import Admin from './pages/Admin';
+import AdminLogin from './pages/AdminLogin';
 import About from './pages/About';
 import Contacts from './pages/Contacts';
 import Login from './pages/Login';
@@ -44,7 +44,7 @@ function App() {
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/admin" element={<Admin />} />
-                <Route path="/admin/news" element={<AdminNews />} />
+                <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contacts" element={<Contacts />} />
                 <Route path="/login" element={<Login />} />

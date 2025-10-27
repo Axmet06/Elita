@@ -64,7 +64,7 @@ export const UserProvider = ({ children }) => {
       setUser(data.user);
       return { success: true };
     } catch (error) {
-      console.error('SignIn error:', error.message);
+      console.error('Неверный пароль или логин:', error.message);
       return { success: false, error: error.message };
     }
   };
