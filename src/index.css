@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+@import './styles/theme.css';
+@import './styles/utilities.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+body {
+  @apply bg-[#F8FCFF] text-[#0F172A] font-sans;
+}
+
+/* Focus styles for accessibility */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-none ring-2 ring-[#0EA5E9] ring-opacity-50;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[#E0F2FE] rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[#0EA5E9] rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#0284c7];
+}
+
+/* Container improvements */
+.container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Typography improvements */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading font-bold;
+}
+
+/* Link styling */
+a {
+  @apply text-[#0EA5E9] hover:text-[#0284c7] transition-colors;
+}
+
+/* Input focus ring */
+input:focus, textarea:focus, select:focus {
+  @apply ring-2 ring-[#0EA5E9] ring-opacity-30;
+}
