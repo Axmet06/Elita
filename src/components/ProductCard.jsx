@@ -90,7 +90,7 @@ const ProductCard = ({ product }) => {
   return (
     <>
       <div
-        className="group relative bg-white rounded-2xl shadow-water overflow-hidden hover:shadow-water-lg transition-all duration-500 transform hover:-translate-y-2 border border-[#E0F2FE] product-card flex flex-col h-full min-h-[400px]"
+        className="group relative bg-white rounded-2xl shadow-water overflow-hidden hover:shadow-water-lg transition-all duration-500 transform hover:-translate-y-2 border border-[#E0F2FE] product-card flex flex-col h-full min-h-[320px] sm:min-h-[400px] p-2 sm:p-6"
         onClick={() => setIsQuickViewOpen(true)}
       >
         {/* Sale badge */}
@@ -128,7 +128,7 @@ const ProductCard = ({ product }) => {
         </button> */}
 
         {/* Product image with hover effect */}
-        <div className="relative overflow-hidden h-[160px] flex items-center justify-center bg-white">
+        <div className="relative overflow-hidden h-[120px] sm:h-[160px] flex items-center justify-center bg-white">
           {productImage ? (
             <img
               src={
@@ -136,7 +136,7 @@ const ProductCard = ({ product }) => {
                 "https://kelkel.store/_next/image?url=%2Fimages%2Fproduct-default.png&w=1080&q=75"
               }
               alt={productName}
-              className="object-contain max-h-[140px] max-w-[90%] transition-transform duration-700 group-hover:scale-110"
+              className="object-contain max-h-[100px] sm:max-h-[140px] max-w-[90%] transition-transform duration-700 group-hover:scale-110"
               // onError={(e) => {
               //   e.target.onerror = null; // предотвращает бесконечный цикл
               //   e.target.src =
@@ -149,28 +149,28 @@ const ProductCard = ({ product }) => {
           <div className="absolute inset-0  from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         </div>
 
-        <div className="p-6 flex flex-col flex-grow">
-          <h2 className="text-xl font-bold text-[#0F172A] mb-2 font-heading group-hover:text-[#0EA5E9] transition-colors line-clamp-2">
+        <div className="p-2 sm:p-6 flex flex-col flex-grow">
+          <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] mb-2 font-heading group-hover:text-[#0EA5E9] transition-colors line-clamp-2">
             {productName}
           </h2>
 
-          <p className="text-[#64748B] mb-4 line-clamp-2 flex-grow">
+          <p className="text-sm sm:text-[#64748B] mb-4 line-clamp-2 flex-grow">
             {productDescription}
           </p>
 
           <div className="flex justify-between items-center mb-4 mt-auto">
-            <span className="text-2xl font-bold text-[#0EA5E9]">
+            <span className="text-xl sm:text-2xl font-bold text-[#0EA5E9]">
               {productPrice} {t("kg")}
             </span>
-            <div className="flex items-center bg-[#E0F2FE] rounded-full px-3 py-1">
+            <div className="flex items-center bg-[#E0F2FE] rounded-full px-2 sm:px-3 py-1">
               <svg
-                className="w-4 h-4 text-[#FDE047]"
+                className="w-3 h-3 sm:w-4 sm:h-4 text-[#FDE047]"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
               </svg>
-              <span className="text-sm font-medium ml-1 text-[#0F172A]">
+              <span className="text-xs sm:text-sm font-medium ml-1 text-[#0F172A]">
                 4.8
               </span>
             </div>
@@ -179,18 +179,18 @@ const ProductCard = ({ product }) => {
           <div className="flex justify-center space-x-2 flex-wrap gap-2">
             <Link
               to={`/product/${product.id}`}
-              className="py-3 flex justify-center items-center px-6 bg-[#E0F2FE] text-[#0F172A] rounded-xl hover:bg-[#0EA5E9] hover:text-white transition-colors font-medium text-center ripple"
+              className="py-2 sm:py-3 flex justify-center items-center px-4 sm:px-6 bg-[#E0F2FE] text-[#0F172A] rounded-xl hover:bg-[#0EA5E9] hover:text-white transition-colors font-medium text-center text-sm sm:text-base ripple"
               onClick={(e) => e.stopPropagation()}
             >
               {t("viewDetails")}
             </Link>
             <button
               onClick={handleAddToCart}
-              className="py-3 px-6 bg-[#0EA5E9] text-white rounded-xl hover:bg-[#0284c7] transition-all font-medium shadow-water hover:shadow-water-lg transform hover:scale-105 active:scale-95 ripple flex items-center justify-center"
+              className="py-2 sm:py-3 px-4 sm:px-6 bg-[#0EA5E9] text-white rounded-xl hover:bg-[#0284c7] transition-all font-medium shadow-water hover:shadow-water-lg transform hover:scale-105 active:scale-95 ripple flex items-center justify-center text-sm sm:text-base"
               title={t("addToCart")}
             >
               <svg
-                className="w-5 h-5"
+                className="w-4 h-4 sm:w-5 sm:h-5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

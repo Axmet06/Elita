@@ -289,15 +289,15 @@ const Home = () => {
           {t('description')}
         </p>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fadeIn animate-delay-200">
-          {products.slice(0, 20).map((product, index) => (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 animate-fadeIn animate-delay-200">
+          {products.slice(0, 10).map((product, index) => (
             <div key={product.id} className="animate-fadeInUp">
               <ProductCard product={product} />
             </div>
           ))}
         </div>
         
-        {products.length > 20 && (
+        {products.length > 10 && (
           <div className="text-center mt-8">
             <Link 
               to="/products" 

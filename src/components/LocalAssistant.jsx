@@ -173,3 +173,13 @@ className="text-white hover:text-sky-100 transition-colors"
 };
 
 export default LocalAssistant;
+
+
+let student = {
+  bame: "Axmet",
+  surname: "Tolonov",
+  age: 15,
+  group: "bootcamp A-4",
+  isActive: true
+}
+
